@@ -55,7 +55,19 @@ class TwoLayerNet(object):
         ############################################################################
         # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
-        pass
+    
+        # w1=np.random.randn(input_dim,hidden_dim,weight_scale)
+        w1 = np.random.randn(input_dim, hidden_dim) * weight_scale
+        w2 = np.random.randn(hidden_dim, num_classes) * weight_scale
+
+        b1=np.zeros(hidden_dim)
+        b2=np.zeros(num_classes)
+
+        self.params['W1'] = w1
+        self.params['b1'] = b1
+        self.params['W2'] = w2
+        self.params['b2'] = b2
+
 
         # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
         ############################################################################
@@ -88,7 +100,19 @@ class TwoLayerNet(object):
         ############################################################################
         # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
-        pass
+        w1 = self.params['W1']
+        b1 = self.params['b1']
+        w2 = self.params['W2']
+        b2 = self.params['b2']
+        
+        #first affine layer
+        hidden, cache1 = affine_forward(X, w1, b1)
+        #relu
+        hidden_relu, cache_relu = relu_forward(hidden)
+        #second affine layer
+        scores, cache2 = affine_forward(hidden_relu, w2, b2)
+        
+        
 
         # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
         ############################################################################
@@ -111,8 +135,26 @@ class TwoLayerNet(object):
         # of 0.5 to simplify the expression for the gradient.                      #
         ############################################################################
         # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
-
-        pass
+        loss, dscores = softmax_loss(scores, y) #softmax loss and gradient
+        # add L2 reg to loss
+        loss += 0.5 * self.reg * (np.sum(w1**2) + np.sum(w2**2))
+        
+        # backward through second affine layer
+        dhidden, dw2, db2 = affine_backward(dscores, cache2)
+        
+        # relu backward
+        dhidden_relu = relu_backward(dhidden, cache_relu)
+        
+        # backward through first affine layer
+        dX, dw1, db1 = affine_backward(dhidden_relu, cache1)
+        
+        # add reg to gradients
+        dw2 += self.reg * w2
+        dw1 += self.reg * w1
+        grads['W1'] = dw1
+        grads['b1'] = db1
+        grads['W2'] = dw2
+        grads['b2'] = db2
 
         # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
         ############################################################################
