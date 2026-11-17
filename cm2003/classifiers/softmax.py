@@ -33,8 +33,36 @@ def softmax_loss_naive(W, X, y, reg):
     #############################################################################
     # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
-    pass
-
+    num_train = X.shape[0]
+    num_classes = W.shape[1]
+    
+    for i in range(num_train):
+    
+        #scores
+        scores = X[i] @ W
+        # stability
+        scores = scores - np.max(scores)
+    
+        #probab
+        exp_scores = np.exp(scores)
+        probabilities = exp_scores / np.sum(exp_scores)
+        #loss
+        correct_class = y[i]
+        loss += -np.log(probabilities[correct_class])
+        #grad
+        for j in range(num_classes):
+    
+            if j == correct_class:
+                dW[:, j] += (probabilities[j] - 1) * X[i]
+            else:
+                dW[:, j] += probabilities[j] * X[i]
+    
+    # average loss and gradients
+    loss = loss / num_train
+    dW = dW / num_train  
+    #regularization
+    loss += reg * np.sum(W * W)
+    dW += 2 * reg * W
     # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
     return loss, dW
@@ -58,7 +86,33 @@ def softmax_loss_vectorized(W, X, y, reg):
     #############################################################################
     # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
-    pass
+    num_train = X.shape[0]
+
+   
+    scores =  X@W
+    
+    #stability
+    scores = scores - np.max(scores, axis=1, keepdims=True)    
+    #softmax probab
+    exp_scores = np.exp(scores)
+    
+    probabilities = exp_scores / np.sum(exp_scores, axis=1, keepdims=True)
+    
+   
+    #loss
+    correct_probs = probabilities[np.arange(num_train), y]
+    loss = -np.sum(np.log(correct_probs))
+    loss = loss / num_train
+
+    #grad
+    probabilities[np.arange(num_train), y] -= 1
+    
+    dW = np.dot(X.T, probabilities)
+    dW = dW / num_train
+    
+    #regularization
+    loss = loss + reg * np.sum(W * W)
+    dW = dW + 2 * reg * W
 
     # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
