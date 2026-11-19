@@ -1,0 +1,66 @@
+Inline Question 1:We've only asked you to implement ReLU, but there are a number of different activation functions that one could use in neural networks, each with its pros and cons. In particular, an issue commonly seen with activation functions is getting zero (or close to zero) gradient flow during backpropagation. Which of the following activation functions have this problem? If you consider these functions in the one dimensional case, what types of input would lead to this behaviour?
+    Sigmoid
+    ReLU
+    Leaky ReLU
+
+Answer:Sigmoid and ReLU are the ones that suffer from zero gradients.
+
+For Sigmoid For very large positive or negative inputs, the function results in near 1 or 0, causing its gradient to approach zero.
+
+For ReLU when (x < 0), the gradient is exactly zero.
+
+In Leaky ReLU it reduces the zero gradient problem by having a small nonzero gradient for negative inputs.
+
+
+
+
+Inline Question 2: Now that you have trained a Neural Network classifier, you may find that your testing accuracy is much lower than the training accuracy. In what ways can we decrease this gap? Select all that apply
+   Train on a larger dataset.
+   Add more hidden units.
+  Increase the regularization strength.
+  None of the above.
+
+Answer: Train on a larger dataset and Increase the regularization strength.
+
+I got the best accuracy at: Hidden: 100, LR: 0.002, Reg: 0.1, Val Acc: 0.5200. More training data helps the model learn more patterns that generalize more. 
+Increasing regularization helps reduce overfitting by preventing the model from relying too much on the training data. This can help it perform better on new data and reduce the difference between training and testing accuracy.
+
+
+
+
+Inline Question 3: Which of the following statements about -Nearest Neighbor (-NN) are true in a classification setting? Select all that apply.
+
+Assumptions:
+    The training set has at least examples
+    All training examples have unique feature vectors (no duplicates)
+    We use standard distance metrics (e.g., L2/Euclidean distance)
+    For k-NN classification, ties in voting are broken arbitrarily but consistently
+
+Statements:
+    The decision boundary of the k-NN classifier is always linear, regardless of the value of .
+    When evaluated on the training set itself, a 1-NN classifier will always achieve 0% training error (i.e., 100% training accuracy).
+    The training error of a 1-NN classifier will always be lower than or equal to that of a 5-NN classifier when both are evaluated on their training set.
+    The test error of a 1-NN classifier will always be lower than or equal to that of a 5-NN classifier.
+    Using the naive implementation (without specialized data structures), the time needed to classify a single test example with k-NN grows linearly with the size of the training set.
+    None of the above.
+
+Answer: 2, 3, and 5.
+Statement 2 is true because in 1NN, each training point is its own nearest neighbor, so it will always be classified correctly, giving 100 training accuracy.
+Statement 3 is true because 1NN has zero training error, which means its error cannot be higher than that of 5NN.
+Statement 5 is true because in the naive implementation, we calculate the distance between the test point and every training point, so the computation time increases with the size of the training dataset.
+Statements 1 and 4 are false because kNN does not always have a linear decision boundary, and 1NN does not always give better test accuracy than 5NN.
+
+
+
+
+Inline Question 4: Why do we expect our loss to be close to -log(0.1)? Explain briefly.**
+
+Answer: Since the initial weights are very small, the model gives almost equal probabilities to all classes. So, each class has a probability of around 0.1. As softmax loss is the negative log of the correct class probability.
+
+
+
+
+Inline Question 5: Suppose the overall training loss is defined as the sum of the per-datapoint loss over all training examples. It is possible to add a new datapoint to a training set that would leave the SVM loss unchanged, but this is not the case with the Softmax classifier loss.
+
+Answer:True
+In SVM the loss for a correctly classified datapoint can be exactly zero if the correct class score is much higher than the other class scores. Softmax loss is always positive for finite scores because the correct class probability is less than 1. Hence, adding a new datapoint increases the total Softmax loss.
