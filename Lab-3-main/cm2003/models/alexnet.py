@@ -25,7 +25,7 @@ class AlexNet(nn.Module):
         # ---CODE START HERE---
         # Step 1: Implement the features section for example in a sequential manner
         self.features = nn.Sequential(#TODO
-            nn.Conv2d(1,32,kernel_size=3,stride=1,padding=1),# Conv1: 3x3 kernel, 1 stride, 1 padding, 32 output channels
+            nn.Conv2d(in_channels,32,kernel_size=3,stride=1,padding=1),# Conv1: 3x3 kernel, 1 stride, 1 padding, 32 output channels
             nn.ReLU(),#  relu
             nn.MaxPool2d(kernel_size=2, stride=2),# MaxPool1: 2x2 kernel, 2 stride
             nn.Conv2d(32,64,kernel_size=3,stride=1,padding=1),# Conv2: 3x3 kernel, 1 stride, 1 padding, 64 output channels
