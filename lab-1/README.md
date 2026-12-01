@@ -4,7 +4,7 @@
 ## Name: Abren V Gigimon
 ## Group 9
 
-### I worked on my own computer using Jupyter Notebook.
+
 
 
 
