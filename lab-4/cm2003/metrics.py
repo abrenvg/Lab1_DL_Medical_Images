@@ -31,7 +31,10 @@ class DiceScore:
             y_true_cls = (y_true == cls)
             y_pred_cls = (y_pred == cls)
             # --- START OF YOUR CODE ---
-            pass
+            intersection=(y_pred_cls*y_true_cls).sum()#sum((1,2))
+            dice=(2*intersection)/(y_pred_cls.sum()+y_true_cls.sum())
+            dice_scores.append(dice)
+
             # --- END OF YOUR CODE ---
         mean_dice = sum(dice_scores) / len(dice_scores) if dice_scores else 0.0
         self.scores.append(mean_dice)
